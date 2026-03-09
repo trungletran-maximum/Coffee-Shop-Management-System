@@ -1,0 +1,235 @@
+﻿@model managecoffeeshop.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+@section naviheader {
+    <ul class="navbar-nav coffee-navbar align-items-center">
+
+        <!-- Toggle Sidebar -->
+        <li class="nav-item">
+            <a class="nav-link coffee-toggle"
+               data-widget="pushmenu"
+               href="#"
+               role="button">
+                <i class="fas fa-bars"></i>
+            </a>
+        </li>
+
+        <!-- Greeting -->
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <li class="nav-item coffee-user">
+                <span class="nav-link">
+                    ☕ Hi, <strong>@User.Identity.Name</strong> — hãy chăm chỉ nhé!
+                </span>
+            </li>
+        }
+
+        <!-- Home -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/home" class="nav-link coffee-link">
+                <i class="fas fa-home mr-1"></i> Trang chủ
+            </a>
+        </li>
+
+        <!-- Menu -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/menu" class="nav-link coffee-link">
+                <i class="fas fa-mug-hot mr-1"></i> Danh mục
+            </a>
+        </li>
+
+    </ul>
+}
+
+
+@if (!User.Identity.IsAuthenticated)
+{
+    <section class="content">
+        <div class="container-fluid d-flex justify-content-center">
+            <div class="col-md-5">
+
+                <div class="card card-info shadow-sm mt-5">
+                    <div class="card-header text-center">
+                        <h3 class="card-title w-100">
+                            <i class="fas fa-sign-in-alt mr-2"></i> Trang đăng nhập
+                        </h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form asp-area="Admin"
+                              asp-controller="Account"
+                              asp-action="Login"
+                              method="post">
+
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-user mr-1"></i> Tài khoản
+                                </label>
+                                <input asp-for="UserName"
+                                       class="form-control"
+                                       placeholder="Nhập tên tài khoản" />
+                                <span asp-validation-for="UserName" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-lock mr-1"></i> Mật khẩu
+                                </label>
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="form-control"
+                                       placeholder="Nhập mật khẩu" />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <button type="submit" class="btn btn-info px-4">
+                                    <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                                </button>
+
+                                <a asp-area="Admin"
+                                   asp-controller="Account"
+                                   asp-action="Create"
+                                   class="btn btn-outline-secondary px-4">
+                                    <i class="fas fa-user-plus"></i> Đăng ký
+                                </a>
+                                <a asp-area="Admin"
+                                   asp-controller="Account"
+                                   asp-action="ForgotPassword">
+                                    Quên mật khẩu?
+                                </a>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+}
+
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@if (User.Identity?.IsAuthenticated ?? false){
+<div class="container-fluid">
+    <!-- Title -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">☕ Dashboard Quản Lý Quán Cà Phê</h3>
+        <span class="text-muted">Hôm nay: @DateTime.Now.ToString("dd/MM/yyyy")</span>
+    </div>
+
+    <!-- Statistic cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Đơn hôm nay</h6>
+                        <h3 class="fw-bold text-primary">@ViewBag.CountTodayOrders</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Doanh thu hôm nay</h6>
+                        <h3 class="fw-bold text-success">@ViewBag.RevenueToday.ToString("N0") ₫</h3>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Sản phẩm</h6>
+                        <h3 class="fw-bold text-danger">@ViewBag.CountProduct</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main actions -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a asp-area="Admin" asp-controller="Order" asp-action="Index"
+               class="card text-decoration-none shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h4>🧾 Xem đơn hàng</h4>
+                    <p class="text-muted">Tạo order mới cho bàn</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a asp-area="Admin" asp-controller="Menu" asp-action="Index"
+               class="card text-decoration-none shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h4>📋 Menu</h4>
+                    <p class="text-muted">Quản lý đồ uống & size</p>
+                </div>
+            </a>
+        </div>
+
+        @* <div class="col-md-4">
+            <a asp-area="Admin" asp-controller="Table" asp-action="Index"
+               class="card text-decoration-none shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h4>🪑 Bàn</h4>
+                    <p class="text-muted">Trạng thái bàn</p>
+                </div>
+            </a>
+        </div> *@
+    </div>
+        @await Component.InvokeAsync("RecentOrders", new { take = 5 })
+    <!-- Recent orders -->
+    @* <div class="card shadow-sm border-0 mt-4">
+        <div class="card-header bg-white fw-bold">
+            🕒 Đơn hàng gần đây
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Bàn</th>
+                        <th>Thời gian</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#ORD001</td>
+                        <td>Bàn 3</td>
+                        <td>10:15</td>
+                        <td>120,000 ₫</td>
+                        <td><span class="badge bg-success">Hoàn thành</span></td>
+                    </tr>
+                    <tr>
+                        <td>#ORD002</td>
+                        <td>Bàn 7</td>
+                        <td>10:30</td>
+                        <td>85,000 ₫</td>
+                        <td><span class="badge bg-warning">Đang phục vụ</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div> *@
+</div>
+}
+
+
+

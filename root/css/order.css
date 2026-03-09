@@ -1,0 +1,80 @@
+﻿.card {
+    border-radius: 12px;
+}
+
+.card-header {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.form-label {
+    font-size: 14px;
+    color: #555;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+/* Card style */
+.card {
+    border-radius: 12px;
+    border: none;
+    background-color: #fff;
+}
+
+/* Header */
+.card-header {
+    background-color: #f8f3ef;
+    border-bottom: 1px solid #e6d9cf;
+}
+
+    /* Title */
+    .card-header h6 {
+        color: #6f4e37 !important;
+        font-weight: 600;
+    }
+
+/* Label */
+.form-label,
+label {
+    color: #5a5a5a;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Input & select */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #e0d4c8;
+}
+
+    .form-control:focus {
+        border-color: #a47148;
+        box-shadow: 0 0 0 0.15rem rgba(164, 113, 72, 0.25);
+    }
+
+/* Buttons */
+.btn-primary {
+    background-color: #6f4e37;
+    border-color: #6f4e37;
+}
+
+    .btn-primary:hover {
+        background-color: #5c3f2d;
+        border-color: #5c3f2d;
+    }
+
+.btn-success {
+    background-color: #a47148;
+    border-color: #a47148;
+}
+
+    .btn-success:hover {
+        background-color: #8c5d3b;
+        border-color: #8c5d3b;
+    }
+
+/* Chart container */
+.card-body {
+    background-color: #fff;
+}

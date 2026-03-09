@@ -1,0 +1,66 @@
+﻿@model managecoffeeshop.Models.EF.Contact
+
+@{
+    ViewData["Title"] = "Lien he";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<section class="tm-welcome-section">
+    <div class="container tm-position-relative">
+        <div class="tm-lights-container">
+            <img src="~/Assets/img/light.png" alt="Light" class="light light-1">
+            <img src="~/Assets/img/light.png" alt="Light" class="light light-2">
+            <img src="~/Assets/img/light.png" alt="Light" class="light light-3">
+        </div>
+        <div class="row tm-welcome-content">
+            <h2 class="white-text tm-handwriting-font tm-welcome-header"><img src="~/Assets/img/header-line.png" alt="Line" class="tm-header-line">&nbsp;Contact Us&nbsp;&nbsp;<img src="~/Assets/img/header-line.png" alt="Line" class="tm-header-line"></h2>
+            <h2 class="gold-text tm-welcome-header-2">Cafe House</h2>
+            <p class="gray-text tm-welcome-description">Cafe House is free <span class="gold-text">responsive Bootstrap</span> v3.3.5 layout by <span class="gold-text">templatemo</span>. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculusnec quam felis, ultricies nec, pellentesque eu, pretium quis, sem.</p>
+            <a href="#main" class="tm-more-button tm-more-button-welcome">Message Us</a>
+        </div>
+        <img src="~/Assets/img/table-set.png" alt="Table Set" class="tm-table-set img-responsive">
+    </div>
+</section>
+<div class="tm-main-section light-gray-bg">
+    <div class="container" id="main">
+        <section class="tm-section row">
+            <h2 class="col-lg-12 margin-bottom-30">Send us a message</h2>
+            <form asp-action="Create" method="post" class="tm-contact-form">
+                @Html.AntiForgeryToken()
+                <div class="col-lg-6 col-md-6">
+                    <div class="form-group">
+                        <input asp-for="Name" class="form-control" placeholder="NAME" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <input asp-for="Email" class="form-control" placeholder="EMAIL" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <input asp-for="Website" class="form-control" placeholder="WEBSITE" />
+                    </div>
+                    <div class="form-group">
+                        <textarea asp-for="Message" class="form-control" rows="6" placeholder="MESSAGE"></textarea>
+                        <span asp-validation-for="Message" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <button class="tm-more-button" type="submit" name="submit">Send message</button>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.1804673600345!2d106.69886639678954!3d10.797486099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f315d625c89%3A0x73084dd08a9fe5a4!2sHCMC%20University%20of%20Economics%20and%20Finance%20(UEF)%20-%20Campus%20141!5e0!3m2!1sen!2s!4v1765882293166!5m2!1sen!2s"
+                            width="550"
+                            height="400"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+

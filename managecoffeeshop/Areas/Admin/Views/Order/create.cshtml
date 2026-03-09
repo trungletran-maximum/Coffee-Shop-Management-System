@@ -1,0 +1,51 @@
+﻿@model managecoffeeshop.Models.EF.Order
+@{
+    ViewData["Title"] = "Gọi món";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<form asp-action="CreateOrder" method="post" class="mb-3">
+    <div class="row">
+        <div class="col-8">
+            <input type="number"
+                   name="tableNumber"
+                   class="form-control"
+                   placeholder="Nhập số bàn"
+                   required />
+        </div>
+        <div class="col-4">
+            <button class="btn btn-primary w-100">
+                Mở bàn
+            </button>
+        </div>
+    </div>
+</form>
+<div class="row">
+    <!-- MENU LEFT (CATEGORY) -->
+    <div class="col-md-2 border-end">
+        <vc:categories></vc:categories>
+    </div>
+
+    <!-- MENU RIGHT (PRODUCTS) -->
+    <div class="col-md-6">
+        @await Component.InvokeAsync("ProductMenu",
+        new { orderId = ViewBag.OrderId })
+    </div>
+
+    <!-- BILL -->
+    <div class="col-md-4 border-start">
+        <h5>Bill tạm</h5>
+
+        @if (ViewBag.OrderId != null)
+        {
+            @await Component.InvokeAsync("Bill",
+            new { orderId = ViewBag.OrderId })
+                }
+        else
+        {
+            <p class="text-muted">Chưa chọn bàn</p>
+        }
+    </div>
+</div>
+
+
+

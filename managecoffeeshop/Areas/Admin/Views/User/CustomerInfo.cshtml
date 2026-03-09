@@ -1,0 +1,14 @@
+﻿@model IEnumerable<managecoffeeshop.Models.EF.Customer>
+
+<table class="table">
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Address</td>
+            <td>@item.Phone</td>
+            <td>@item.Point</td>
+            <td>@item.CreatedAt</td>
+        </tr>
+    }
+</table>

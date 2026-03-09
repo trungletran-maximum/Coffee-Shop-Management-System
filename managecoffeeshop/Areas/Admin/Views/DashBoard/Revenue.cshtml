@@ -1,0 +1,162 @@
+﻿@{
+    ViewData["Title"] = "Thống kê doanh thu";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css/order.css" rel="stylesheet" />
+@section naviheader {
+    <ul class="navbar-nav coffee-navbar align-items-center">
+
+        <!-- Toggle Sidebar -->
+        <li class="nav-item">
+            <a class="nav-link coffee-toggle"
+               data-widget="pushmenu"
+               href="#"
+               role="button">
+                <i class="fas fa-bars"></i>
+            </a>
+        </li>
+
+        <!-- Greeting -->
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <li class="nav-item coffee-user">
+                <span class="nav-link">
+                    ☕ Hi, <strong>@User.Identity.Name</strong> — hãy chăm chỉ nhé!
+                </span>
+            </li>
+        }
+
+        <!-- Home -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/home" class="nav-link coffee-link">
+                <i class="fas fa-home mr-1"></i> Trang chủ
+            </a>
+        </li>
+
+        <!-- Menu -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/menu" class="nav-link coffee-link">
+                <i class="fas fa-mug-hot mr-1"></i> Doanh thu
+            </a>
+        </li>
+
+    </ul>
+}
+<div class="card shadow mb-4">
+    <div class="card-header">
+        <h6 class="m-0 font-weight-bold text-primary">
+            Thống kê doanh thu theo ngày
+        </h6>
+    </div>
+
+    <div class="card-body">
+
+        <!-- FILTER -->
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Từ ngày</label>
+                <input type="date" id="fromDate" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label>Đến ngày</label>
+                <input type="date" id="toDate" class="form-control" />
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button id="btnLoad" class="btn btn-primary w-100">
+                    Xem thống kê
+                </button>
+            </div>
+        </div>
+
+        <!-- CHART -->
+        <div style="height:400px;">
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        let chart = null;
+
+        function loadRevenue() {
+
+            const fromDate = $('#fromDate').val();
+            const toDate = $('#toDate').val();
+
+            if (!fromDate || !toDate) {
+                alert("Vui lòng chọn đầy đủ ngày");
+                return;
+            }
+
+            $.ajax({
+                url: '/Admin/Dashboard/GetRevenueByDate',
+                type: 'GET',
+                data: {
+                    fromDate: fromDate,
+                    toDate: toDate
+                },
+                success: function (res) {
+
+                    console.log("API DATA:", res);
+
+                    if (chart) {
+                        chart.destroy();
+                    }
+
+                    const ctx = document.getElementById('revenueChart');
+
+                    chart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: res.labels,
+                            datasets: [{
+                                label: 'Doanh thu (VNĐ)',
+                                data: res.values,
+                                borderColor: '#4e73df',
+                                backgroundColor: 'rgba(78,115,223,0.1)',
+                                tension: 0.3,
+                                pointRadius: 4
+                            }]
+                        },
+                        options: {
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        callback: function (value) {
+                                            return value.toLocaleString() + ' ₫';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                },
+                error: function (xhr) {
+                    console.log("STATUS:", xhr.status);
+                    console.log("RESPONSE:", xhr.responseText);
+                    alert("Lỗi tải doanh thu");
+                }
+            });
+        }
+
+        // default date = 7 ngày gần nhất
+        $(document).ready(function () {
+            const today = new Date().toISOString().split('T')[0];
+            const lastWeek = new Date(Date.now() - 6 * 86400000).toISOString().split('T')[0];
+
+            $('#fromDate').val(lastWeek);
+            $('#toDate').val(today);
+
+            loadRevenue();
+
+            $('#btnLoad').click(function () {
+                loadRevenue();
+            });
+        });
+    </script>
+}

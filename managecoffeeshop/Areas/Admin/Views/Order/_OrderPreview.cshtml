@@ -1,0 +1,39 @@
+﻿@using managecoffeeshop.Models
+@using managecoffeeshop.Repository
+@{
+    var cart = Context.Session.GetJson<List<CartItemModel>>("Cart")
+               ?? new List<CartItemModel>();
+}
+
+@if (cart.Any())
+{
+    <table class="table table-sm table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Món</th>
+                <th>Size</th>
+                <th>SL</th>
+                <th>Giá</th>
+                <th>Tổng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in cart)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td class="text-center">@item.Size</td>
+                    <td class="text-center">@item.Quantity</td>
+                    <td class="text-end">@item.Price.ToString("N0")</td>
+                    <td class="text-end">@item.Total.ToString("N0")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="text-muted fst-italic">
+        Chưa có món nào trong order ☕
+    </div>
+}

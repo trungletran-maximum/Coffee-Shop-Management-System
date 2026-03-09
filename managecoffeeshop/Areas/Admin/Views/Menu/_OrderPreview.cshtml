@@ -1,0 +1,103 @@
+﻿@using managecoffeeshop.Models
+@using managecoffeeshop.Repository
+@{
+    var cart = Context.Session.GetJson<List<CartItemModel>>("Cart")
+               ?? new List<CartItemModel>();
+}
+
+@if (cart.Any())
+{
+    <table class="table table-sm table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Món</th>
+                <th>Size</th>
+                <th>SL</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                
+                <th>Tổng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in cart)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Size</td>
+                    <td class="text-center">@item.Quantity</td>
+                    <td class="text-end">@item.Price.ToString("N0")</td>
+                    <td class="text-center">
+
+
+
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+
+
+
+                            @if (item.Quantity == 1)
+                            {
+                                <a class="btn btn-outline-secondary btn-sm disabled">
+                                    −
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-outline-secondary btn-sm"
+                                   asp-controller="Cart"
+                                   asp-action="Decrease"
+                                   asp-route-productId="@item.ProductId"
+                                   asp-route-size="@item.Size">
+                                    −
+                                </a>
+                            }
+
+
+
+                            @* @if (item.Quantity > 1)
+                                {
+                                    <a class="btn btn-outline-secondary btn-sm"
+                                       asp-controller="Cart"
+                                       asp-action="Decrease"
+                                       asp-route-productId="@item.ProductId"
+                                       asp-route-size="@item.Size">−</a>
+                                } *@
+
+
+                            <input class="form-control form-control-sm text-center"
+                                   style="width:60px"
+                                   value="@item.Quantity"
+                                   readonly />
+
+                            <a class="btn btn-outline-secondary btn-sm"
+                               asp-controller="Cart"
+                               asp-action="Increase"
+                               asp-route-size="@item.Size"
+                               asp-route-productId="@item.ProductId">+</a>
+                        </div>
+                    </td>
+                    <td class="text-end">@item.Total.ToString("N0")</td>
+                    
+
+                    
+
+                    <td class="text-center">
+                        <a class="btn btn-danger btn-sm"
+                           asp-controller="Cart"
+                           asp-action="Remove"
+                           asp-route-id="@item.ProductId">
+                            Xóa
+                        </a>
+                    </td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="text-muted fst-italic">
+        Chưa có món nào trong order ☕
+    </div>
+}

@@ -1,0 +1,187 @@
+﻿@model IEnumerable<managecoffeeshop.Models.EF.Order>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@section naviheader {
+    <ul class="navbar-nav coffee-navbar align-items-center">
+
+        <!-- Toggle Sidebar -->
+        <li class="nav-item">
+            <a class="nav-link coffee-toggle"
+               data-widget="pushmenu"
+               href="#"
+               role="button">
+                <i class="fas fa-bars"></i>
+            </a>
+        </li>
+
+        <!-- Greeting -->
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <li class="nav-item coffee-user">
+                <span class="nav-link">
+                    ☕ Hi, <strong>@User.Identity.Name</strong> — hãy chăm chỉ nhé!
+                </span>
+            </li>
+        }
+
+        <!-- Home -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/home" class="nav-link coffee-link">
+                <i class="fas fa-home mr-1"></i> Trang chủ
+            </a>
+        </li>
+
+        <!-- Menu -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/menu" class="nav-link coffee-link">
+                <i class="fas fa-mug-hot mr-1"></i> Đơn hàng
+            </a>
+        </li>
+
+    </ul>
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Quản lý đơn hàng / bàn</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/admin">Home</a></li>
+                    <li class="breadcrumb-item active">Đơn hàng</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Danh sách đơn hàng</h3>
+            
+            <div class="card-tools">
+                <a href="/admin/menu/index" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Tạo đơn mới
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-bordered table-hover" id="myTable">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã đơn</th>
+                        <th>Số Bàn</th>
+                        <th>Ngày Order</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Phương thức thanh toán</th>
+                        <th width="180px">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        var i = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr id="trow_@item.Id">
+                                <td>@i</td>
+                                <td>#@item.OrderCode</td>
+                                
+                                <td>
+                                    @if (item.TableNumber != null && item.TableNumber > 0)
+                                    {
+                                        <span class="badge badge-success">@item.TableNumber</span>
+                                    }
+                                    else 
+                                    {
+                                        <span class="badge badge-warning">mang về</span>
+                                    }
+                                </td>
+                                <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@item.TotalAmount.ToString("N0") đ</td>
+                                <td>
+                                    @if (item.Status == 1)
+                                    {
+                                        <span class="badge badge-success">Đã thanh toán</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-warning">Chưa thanh toán</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.PaymentMethod == "COD")
+                                    {
+                                        <span class="badge badge-success">COD</span>
+                                    }
+                                    else if (item.PaymentMethod == "MOMO")
+                                    {
+                                        <span class="badge badge-danger">MoMo</span>
+                                    }
+                                    else if (item.PaymentMethod == "VNPAY")
+                                    {
+                                        <span class="badge badge-primary">VNPay</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary">Không xác định</span>
+                                    }
+                                </td>
+
+                                
+                                <td>
+                                    <a asp-area="Admin" asp-action="ViewOrder" asp-controller="Order" asp-route-id="@item.Id" class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye"></i> Xem
+                                    </a>
+                                    
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                Không có đơn hàng nào!!!
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('body').on('click', '.btnDelete', function () {
+                var id = $(this).data("id");
+                if (confirm('Bạn có chắc muốn xóa đơn hàng này không?')) {
+                    $.ajax({
+                        url: '/admin/order/delete',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (rs) {
+                            if (rs.success) {
+                                $('#trow_' + id).remove();
+                            }
+                        }
+                    });
+                }
+            });
+        });
+        
+    </script>
+}

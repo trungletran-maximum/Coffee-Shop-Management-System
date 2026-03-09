@@ -1,0 +1,464 @@
+﻿@using managecoffeeshop.Models.ViewModels;
+@model CartItemViewModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@section naviheader {
+    <ul class="navbar-nav coffee-navbar align-items-center">
+
+        <!-- Toggle Sidebar -->
+        <li class="nav-item">
+            <a class="nav-link coffee-toggle"
+               data-widget="pushmenu"
+               href="#"
+               role="button">
+                <i class="fas fa-bars"></i>
+            </a>
+        </li>
+
+        <!-- Greeting -->
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <li class="nav-item coffee-user">
+                <span class="nav-link">
+                    ☕ Hi, <strong>@User.Identity.Name</strong> — hãy chăm chỉ nhé!
+                </span>
+            </li>
+        }
+
+        <!-- Home -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/home" class="nav-link coffee-link">
+                <i class="fas fa-home mr-1"></i> Trang chủ
+            </a>
+        </li>
+
+        <!-- Menu -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/menu" class="nav-link coffee-link">
+                <i class="fas fa-mug-hot mr-1"></i> Danh mục
+            </a>
+        </li>
+
+    </ul>
+}
+<h3 class="mb-4 fw-bold">🛒 Giỏ hàng của bạn</h3>
+
+@if (Model.CartItems.Any())
+{
+    <div class="table-responsive">
+        <table class="table align-middle table-bordered table-hover">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>Hình ảnh</th>
+                    <th>Sản phẩm</th>
+                    <th>Size</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.CartItems)
+                {
+                    <tr>
+                        <td class="text-center">
+                            <img src="~/uploads/images/@item.Image"
+                                 alt="@item.ProductName"
+                                 style="width:80px;height:80px;object-fit:cover"
+                                 class="rounded shadow-sm" />
+                        </td>
+
+                        <td>
+                            <h6 class="mb-0">@item.ProductName</h6>
+                        </td>
+
+                        <td class="text-center fw-semibold">
+                            @item.Size
+                        </td>
+
+                        <td class="text-end text-danger fw-semibold">
+                            @item.Price.ToString("N0") đ
+                        </td>
+
+                        <td class="text-center">
+                            
+
+
+                            <div class="d-flex justify-content-center align-items-center gap-2">
+
+
+
+                                @if (item.Quantity == 1)
+                                {
+                                    <a class="btn btn-outline-secondary btn-sm disabled">
+                                        −
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-outline-secondary btn-sm"
+                                       asp-controller="Cart"
+                                       asp-action="Decrease"
+                                       asp-route-productId="@item.ProductId"
+                                       asp-route-size="@item.Size">
+                                        −
+                                    </a>
+                                }
+
+
+
+                                @* @if (item.Quantity > 1)
+                                {
+                                    <a class="btn btn-outline-secondary btn-sm"
+                                       asp-controller="Cart"
+                                       asp-action="Decrease"
+                                       asp-route-productId="@item.ProductId"
+                                       asp-route-size="@item.Size">−</a>
+                                } *@
+
+
+                                <input class="form-control form-control-sm text-center"
+                                       style="width:60px"
+                                       value="@item.Quantity"
+                                       readonly />
+
+                                <a class="btn btn-outline-secondary btn-sm"
+                                   asp-controller="Cart"
+                                   asp-action="Increase"
+                                   asp-route-size="@item.Size"
+                                   asp-route-productId="@item.ProductId" >+</a>
+                            </div>
+                        </td>
+
+                        <td class="text-end fw-bold">
+                            @item.Total.ToString("N0") đ
+                        </td>
+
+                        <td class="text-center">
+                            <a class="btn btn-danger btn-sm"
+                               asp-controller="Cart"
+                               asp-action="Remove"
+                               asp-route-id="@item.ProductId">
+                                Xóa
+                            </a>
+                        </td>
+                    </tr>
+                    
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+        <div class="card shadow-sm" style="min-width:300px">
+            <div class="card-body">
+                <h5 class="card-title">Tổng thanh toán</h5>
+                <h4 class="text-danger fw-bold">
+                    @Model.GrandTotal.ToString("N0") đ
+                </h4>
+                <hr />
+                @* <a asp-controller="Checkout"
+                   asp-action="Checkout"
+                   class="btn w-100 mt-3"
+                   style="background:#6D4C41; color:#FFF8E1; font-weight:600;">
+                    ☕ Thanh toán
+                </a>
+
+                <form asp-area="Admin" asp-controller="Payment" asp-action="CreatePaymentMomo" method="post">
+                    <input type="hidden" name="amount" value="@Model.GrandTotal" />
+                    <input type="hidden" name="orderInfo" value="Thanh toán Momo cho đơn hàng cho bill" />
+                    <input type="hidden" name="orderId" value="@Guid.NewGuid().ToString()" />
+                    <input type="hidden" name="Fullname" value="coffe shop" />
+                    <button class="btn btn-danger" name="PayUrl" type="submit">Thanh Toán Bằng Momo</button>
+                </form>
+                <form method="POST" asp-area="Admin" asp-action="CreatePaymentUrlVnpay" asp-controller="Payment">
+                    <input type="hidden" name="Name" value="@User.Identity.Name" />
+                    <input type="hidden" name="Amount" value="@Model.GrandTotal" />
+                    <input type="hidden" name="OrderDescription" value="Thanh toan qua VNPay cho don hang" />
+                    <input type="hidden" name="OrderType" value="other" />
+                    <button class="btn btn-success" type="submit">Pay with Vnpay</button>
+                </form> *@
+            </div>
+        </div>
+    </div>
+    //
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">☕ Thông tin order</h5>
+
+            <!-- Số bàn -->
+            <div class="mb-3">
+                <label class="form-label">Số bàn (nếu uống tại quán)</label>
+                <input type="number"
+                       id="tableNumber"
+                       class="form-control"
+                       placeholder="Hãy nhập số bàn khi ngồi lại" />
+            </div>
+
+            <!-- Hình thức -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Hình thức</label>
+                <select id="orderType" name="orderType" class="form-select">
+                    <option value="AT_SHOP">☕ Uống tại quán</option>
+                    <option value="TAKE_AWAY">🥡 Mang về</option>
+                    <option value="DELIVERY">🚚 Giao đến địa chỉ</option>
+                </select>
+
+            </div>
+
+            <!-- Thông tin khách -->
+            
+        </div>
+    </div>
+
+    //
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">👤 Thông tin khách hàng</h5>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Tên khách hàng</label>
+                    <input type="text"
+                           id="customerName"
+                           class="form-control"
+                           placeholder="Có thể bỏ trống" />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Số điện thoại</label>
+                    <input type="text"
+                           id="customerPhone"
+                           class="form-control"
+                           placeholder="không được bỏ trống" />
+
+                    <small id="customerPointInfo"
+                           class="text-success fw-bold mt-1 d-none">
+                    </small>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Địa chỉ</label>
+                    <input type="text"
+                           id="customerAddress"
+                           class="form-control"
+                           placeholder="Có thể bỏ trống" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+   //payment method
+    <div class="mb-3">
+        <label class="fw-bold">Phương thức thanh toán</label>
+        <select id="paymentMethodSelect" class="form-select">
+            <option value="">-- Chọn phương thức thanh toán --</option>
+            <option value="COD">☕ Thanh toán tiền mặt</option>
+            <option value="MOMO">💳 Thanh toán MoMo</option>
+            <option value="VNPAY">🏦 Thanh toán VNPay</option>
+        </select>
+    </div>
+
+    <form id="checkoutForm"
+          method="post"
+          asp-area="Admin"
+          asp-controller="Checkout"
+          asp-action="Checkout"
+          class="d-none">
+
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="paymentMethod" value="COD" />
+
+        <input type="hidden" name="CustomerName" />
+        <input type="hidden" name="CustomerPhone" />
+        <input type="hidden" name="CustomerAddress" />
+        <input type="hidden" name="TableNumber" />
+        <input type="hidden" name="OrderType" />
+        <button type="submit"></button>
+    </form>
+
+
+    <form id="momoForm"
+          asp-area="Admin"
+          asp-controller="Payment"
+          asp-action="CreatePaymentMomo"
+          method="post"
+          class="d-none">
+
+        <input type="hidden" name="amount" value="@Model.GrandTotal" />
+        <input type="hidden" name="orderInfo" value="Thanh toán Momo cho đơn hàng cho bill" />
+        <input type="hidden" name="orderId" value="@Guid.NewGuid().ToString()" />
+        <input type="hidden" name="Fullname" value="coffe shop" />
+
+        <input type="hidden" name="CustomerName" />
+        <input type="hidden" name="CustomerPhone" />
+        <input type="hidden" name="CustomerAddress" />
+        <input type="hidden" name="TableNumber" />
+        <input type="hidden" name="OrderType" />
+        <button type="submit"></button>
+    </form>
+
+
+    <form id="vnpayForm"
+          method="post"
+          asp-area="Admin"
+          asp-controller="Payment"
+          asp-action="CreatePaymentUrlVnpay"
+          class="d-none">
+
+        <input type="hidden" name="Name" value="@User.Identity.Name" />
+        <input type="hidden" name="Amount" value="@Model.GrandTotal" />
+        <input type="hidden" name="OrderDescription" value="Thanh toan qua VNPay cho don hang" />
+        <input type="hidden" name="OrderType" value="other" />
+
+        <input type="hidden" name="CustomerName" />
+        <input type="hidden" name="CustomerPhone" />
+        <input type="hidden" name="CustomerAddress" />
+        <input type="hidden" name="TableNumber" />
+        <input type="hidden" name="OrderType" />
+        <button type="submit"></button>
+    </form>
+
+    <button type="button"
+            class="btn w-100 mt-3"
+            style="background:#6D4C41; color:#FFF8E1; font-weight:600;"
+            onclick="submitPayment()">
+        ☕ Thanh toán
+    </button>
+
+
+
+
+
+}
+else
+{
+    <div class="alert alert-warning text-center">
+        <h5>🛍️ Giỏ hàng trống</h5>
+        <p>Bạn chưa có sản phẩm nào trong giỏ.</p>
+    </div>
+}
+
+@* <script>
+    function submitPayment() {
+        const method = document.getElementById("paymentMethodSelect").value;
+
+        if (!method) {
+            alert("Vui lòng chọn phương thức thanh toán");
+            return;
+        }
+
+        if (method === "COD") {
+            document.getElementById("checkoutForm").submit();
+        }
+        else if (method === "MOMO") {
+            document.getElementById("momoForm").submit();
+        }
+        else if (method === "VNPAY") {
+            document.getElementById("vnpayForm").submit();
+        }
+    }
+</script> *@
+<script>
+    function submitPayment() {
+
+        const paymentMethod = document.getElementById("paymentMethodSelect").value;
+
+        if (!paymentMethod) {
+            alert("⚠️ Vui lòng chọn phương thức thanh toán");
+            return;
+        }
+
+        // ===== LẤY DỮ LIỆU ORDER =====
+        const orderType = document.getElementById("orderType")?.value;
+        const tableNumber = document.getElementById("tableNumber")?.value;
+
+        const customerName = document.getElementById("customerName")?.value.trim();
+        const customerPhone = document.getElementById("customerPhone")?.value.trim();
+        const customerAddress = document.getElementById("customerAddress")?.value.trim();
+
+        // ===== VALIDATE NGHIỆP VỤ =====
+
+        // ☕ UỐNG TẠI QUÁN → BẮT NHẬP SỐ BÀN
+        if (orderType === "AT_SHOP") {
+            if (!tableNumber || tableNumber <= 0) {
+                alert("⚠️ Uống tại quán vui lòng nhập số bàn");
+                return;
+            }
+        }
+
+        // 🚚 DELIVERY → BẮT NHẬP THÔNG TIN KHÁCH
+        if (orderType === "DELIVERY") {
+            if (!customerName || !customerPhone || !customerAddress) {
+                alert("⚠️ Giao hàng vui lòng nhập đầy đủ thông tin khách hàng");
+                return;
+            }
+        }
+
+        // ===== HÀM ĐỔ DATA CHO FORM =====
+        function fillForm(formId) {
+            const form = document.getElementById(formId);
+            form.querySelector('input[name="CustomerName"]').value = customerName || "";
+            form.querySelector('input[name="CustomerPhone"]').value = customerPhone || "";
+            form.querySelector('input[name="CustomerAddress"]').value = customerAddress || "";
+            form.querySelector('input[name="TableNumber"]').value = tableNumber || "";
+            form.querySelector('input[name="OrderType"]').value = orderType || "";
+        }
+
+        // ===== SUBMIT ĐÚNG FORM =====
+        if (paymentMethod === "COD") {
+            fillForm("checkoutForm");
+            document.getElementById("checkoutForm").submit();
+        }
+        else if (paymentMethod === "MOMO") {
+            fillForm("momoForm");
+            document.getElementById("momoForm").submit();
+        }
+        else if (paymentMethod === "VNPAY") {
+            fillForm("vnpayForm");
+            document.getElementById("vnpayForm").submit();
+        }
+    }
+</script>
+
+
+<script>
+    let pointTimeout = null;
+
+    document.getElementById("customerPhone").addEventListener("keyup", function () {
+        clearTimeout(pointTimeout);
+
+        const phone = this.value.trim();
+        const pointBox = document.getElementById("customerPointInfo");
+
+        if (phone.length < 9) {
+            pointBox.classList.add("d-none");
+            return;
+        }
+
+        pointTimeout = setTimeout(() => {
+            fetch('@Url.Action("GetCustomerPoint", "Checkout", new { area = "Admin" })?phone=' + phone)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.success) return;
+
+                    pointBox.classList.remove("d-none");
+
+                    if (data.isNew) {
+                        pointBox.className = "text-warning fw-bold mt-1";
+                        pointBox.innerText = "🆕 Khách mới – chưa có điểm";
+                    } else {
+                        pointBox.className = "text-success fw-bold mt-1";
+                        pointBox.innerText = "⭐ Điểm hiện tại: " + data.point;
+                    }
+                });
+        }, 500); // debounce 0.5s
+    });
+</script>
+
+

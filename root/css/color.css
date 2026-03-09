@@ -1,0 +1,47 @@
+﻿.main-header.navbar {
+    background-color: #3E2723 !important; /* espresso */
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.coffee-navbar .nav-link {
+    color: #F5E6D3 !important;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+/* Toggle */
+.coffee-toggle {
+    font-size: 18px;
+    color: #FFD7AE !important;
+}
+
+    .coffee-toggle:hover {
+        color: #FFFFFF !important;
+    }
+
+/* Greeting */
+.coffee-user .nav-link {
+    background-color: #4E342E;
+    border-radius: 20px;
+    padding: 6px 14px;
+    margin-left: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* Menu links */
+.coffee-link {
+    margin-left: 8px;
+    border-radius: 20px;
+    padding: 6px 14px;
+}
+
+    .coffee-link:hover {
+        background-color: #6F4E37;
+        color: #FFFFFF !important;
+    }
+
+    /* Icon */
+    .coffee-link i {
+        color: #FFCC80;
+    }

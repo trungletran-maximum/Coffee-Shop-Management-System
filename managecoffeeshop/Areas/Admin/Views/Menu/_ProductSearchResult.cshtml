@@ -1,0 +1,53 @@
+﻿@model IEnumerable<managecoffeeshop.Models.EF.Product>
+
+@if (Model != null && Model.Any())
+{
+    foreach (var item in Model)
+    {
+        <tr>
+            <td class="text-center">
+                <img src="~/uploads/images/@item.Image"
+                     width="60" height="60"
+                     class="rounded">
+            </td>
+
+            <td>@item.ProductName</td>
+
+            <td class="text-center">
+                <select class="form-select form-select-sm size-select"
+                        data-price-s="@item.PriceS"
+                        data-price-m="@item.PriceM">
+                    <option value="S">Size S</option>
+                    <option value="M">Size M</option>
+                </select>
+            </td>
+            <td class="text-center">
+                <input type="number"
+                       class="form-control form-control-sm quantity-input"
+                       value="1"
+                       min="1"
+                       style="width:70px; margin:auto" />
+            </td>
+
+
+            <td class="text-end">
+                <span class="price-text">@item.PriceS</span> đ
+            </td>
+
+            <td class="text-center">
+                <button class="btn btn-sm btn-success add-to-cart"
+                        data-product-id="@item.Id">
+                    <i class="fa fa-plus"></i>
+                </button>
+            </td>
+        </tr>
+    }
+}
+else
+{
+    <tr>
+        <td colspan="5" class="text-center text-muted">
+            Không có sản phẩm
+        </td>
+    </tr>
+}

@@ -1,0 +1,110 @@
+﻿@model managecoffeeshop.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Registor";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+@section naviheader {
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin" class="nav-link">Trang chủ</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/category" class="nav-link">Danh mục</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="#" class="nav-link">Thêm mới</a>
+        </li>
+    </ul>
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Thêm mới danh mục</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">Danh mục</a></li>
+                    <li class="breadcrumb-item active">Thêm mới</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid d-flex justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card card-info shadow-sm mt-5">
+                <div class="card-header text-center">
+                    <h3 class="card-title w-100">
+                        <i class="fas fa-sign-in-alt mr-2"></i> Trang đăng nhập
+                    </h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-area="Admin"
+                          asp-controller="Account"
+                          asp-action="Login"
+                          method="post">
+
+                        <!-- USERNAME -->
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-user mr-1"></i> Tài khoản
+                            </label>
+                            <input asp-for="UserName"
+                                   class="form-control"
+                                   placeholder="Nhập tên tài khoản" />
+                            <span asp-validation-for="UserName" class="text-danger"></span>
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-lock mr-1"></i> Mật khẩu
+                            </label>
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="form-control"
+                                   placeholder="Nhập mật khẩu" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <!-- BUTTON -->
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <button type="submit" class="btn btn-info px-4">
+                                <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                            </button>
+
+                            <a asp-area="Admin"
+                               asp-controller="Account"
+                               asp-action="Create"
+                               class="btn btn-outline-secondary px-4">
+                                <i class="fas fa-user-plus"></i> Đăng ký
+                            </a>
+                            <a asp-area="Admin"
+                               asp-controller="Account"
+                               asp-action="ForgotPassword">
+                                Quên mật khẩu?
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+

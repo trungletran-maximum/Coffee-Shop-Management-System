@@ -1,0 +1,24 @@
+﻿@model IEnumerable<managecoffeeshop.Models.EF.ProductCategory>
+
+@{
+    string currentCategoryId = Context.Request.Query["categoryId"];
+}
+
+<div class="list-group category-menu">
+
+    <a href="@Url.Action("Index", "Menu", new { area = "Admin" })"
+       class="list-group-item list-group-item-action active">
+        ☕ Danh mục
+    </a>
+
+    @foreach (var item in Model)
+    {
+        <a href="@Url.Action("Index", "Menu", new { area = "Admin", categoryId = item.Id })"
+           class="list-group-item list-group-item-action
+                  @(currentCategoryId == item.Id.ToString() ? "active-category" : "")">
+            <i class="fa fa-coffee me-2"></i> @item.Name
+        </a>
+    }
+
+</div>
+

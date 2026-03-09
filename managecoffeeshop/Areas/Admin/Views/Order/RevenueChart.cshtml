@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Biểu đồ doanh thu";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">
+            Biểu đồ doanh thu
+        </h6>
+
+        <select id="timeRange" class="form-control w-auto">
+            <option value="7">7 ngày</option>
+            <option value="30">1 tháng</option>
+            <option value="90">1 quý</option>
+            <option value="365">1 năm</option>
+        </select>
+    </div>
+
+    <div class="card-body">
+        <div style="height:400px;">
+            <canvas id="myAreaChart"></canvas>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        let revenueChart = null;
+
+        function loadRevenueChart(days) {
+            $.ajax({
+                url: '@Url.Action("GetRevenueChart", "Dashboard")',
+                type: 'GET',
+                data: { days: days },
+                success: function (res) {
+
+                    const ctx = document.getElementById("myAreaChart");
+
+                    if (revenueChart) {
+                        revenueChart.destroy();
+                    }
+
+                    revenueChart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: res.labels,
+                            datasets: [{
+                                label: 'Doanh thu (VNĐ)',
+                                data: res.values,
+                                borderColor: 'rgba(78,115,223,1)',
+                                backgroundColor: 'rgba(78,115,223,0.05)',
+                                pointRadius: 4,
+                                tension: 0.3
+                            }]
+                        },
+                        options: {
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        callback: function (value) {
+                                            return value.toLocaleString() + ' ₫';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                },
+                error: function (err) {
+                    console.log(err);
+                    alert("Không tải được dữ liệu biểu đồ");
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            loadRevenueChart(7); // mặc định 7 ngày
+
+            $('#timeRange').change(function () {
+                loadRevenueChart($(this).val());
+            });
+        });
+    </script>
+}

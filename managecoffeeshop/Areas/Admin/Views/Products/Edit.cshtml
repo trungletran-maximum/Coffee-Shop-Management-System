@@ -1,0 +1,175 @@
+﻿@model managecoffeeshop.Models.EF.Product
+
+@{
+    ViewData["Title"] = "Chỉnh sửa món nước";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@section naviheader {
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="nav-link">Trang chủ</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="nav-link">Sản phẩm</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a class="nav-link">Chỉnh sửa</a>
+        </li>
+    </ul>
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Chỉnh sửa sản phẩm</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-body">
+
+            <form asp-area="Admin"
+                  asp-controller="Products"
+                  asp-action="Edit"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <!-- Hidden Id -->
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <!-- Tên sản phẩm -->
+                <div class="form-group">
+                    <label asp-for="ProductName"></label>
+                    <input asp-for="ProductName" class="form-control" />
+                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                </div>
+
+                <!-- Danh mục -->
+                <div class="form-group">
+                    <label>Danh mục</label>
+                    <select asp-for="ProductCategoryId"
+                            asp-items="ViewBag.ProductCategories"
+                            class="form-control">
+                        <option value="">-- Chọn danh mục --</option>
+                    </select>
+                    <span asp-validation-for="ProductCategoryId" class="text-danger"></span>
+                </div>
+
+                <!-- Size -->
+                <div class="form-group">
+                    <label asp-for="size"></label>
+                    <input asp-for="size" class="form-control" />
+                    <span asp-validation-for="size" class="text-danger"></span>
+                </div>
+
+                <!-- Giá -->
+                <div class="row">
+                    <div class="col-4">
+                        <label>Giá cố định</label>
+                        <input asp-for="Price" class="form-control" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-4">
+                        <label>Giá Size S</label>
+                        <input asp-for="PriceS" class="form-control" />
+                        <span asp-validation-for="PriceS" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-4">
+                        <label>Giá Size M</label>
+                        <input asp-for="PriceM" class="form-control" />
+                        <span asp-validation-for="PriceM" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Hình ảnh -->
+                <div class="form-group mt-3">
+                    <label>Hình ảnh</label>
+                    <input asp-for="ImageUpload" class="form-control" />
+                    <span asp-validation-for="ImageUpload" class="text-danger"></span>
+
+                    @if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <div class="mt-2">
+                            <label>Ảnh hiện tại</label><br />
+                            <img src="~/uploads/images/@Model.Image" width="120" class="mb-2" />
+                        </div>
+                    }
+                </div>
+
+                <hr />
+
+                <button type="submit" class="btn btn-primary mt-3">
+                    Cập nhật
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            // CKEditor (nếu có)
+            if (typeof CKEDITOR !== "undefined") {
+                CKEDITOR.replace('txtDetail', {
+                    extraAllowedContent: 'span'
+                });
+            }
+
+            // Xóa ảnh (nếu bạn có danh sách ảnh phụ)
+            $('body').on('click', '.btnXoaAnh', function () {
+                if (confirm('Bạn có muốn xóa ảnh này không?')) {
+                    var id = $(this).data('id');
+                    $('#trow_' + id).remove();
+
+                    var currentId = parseInt($('#tCurrentId').val()) - 1;
+                    $('#tCurrentId').val(currentId);
+                }
+            });
+        });
+
+        // CKFinder
+        function BrowseServer() {
+            if (typeof CKFinder === "undefined") return;
+
+            var finder = new CKFinder();
+            finder.selectActionFunction = function (fileUrl) {
+                addImageProduct(fileUrl);
+            };
+            finder.popup();
+        }
+
+        function addImageProduct(url) {
+            var currentId = parseInt($('#tCurrentId').val()) + 1;
+
+            var row = `
+                <tr id="trow_${currentId}">
+                    <td class="text-center">${currentId}</td>
+                    <td class="text-center">
+                        <img width="80" src="${url}" />
+                        <input type="hidden" name="Images" value="${url}" />
+                    </td>
+                    <td class="text-center">
+                        <input type="radio" name="rDefault" value="${currentId}" ${currentId === 1 ? 'checked' : ''}/>
+                    </td>
+                    <td class="text-center">
+                        <a href="#" data-id="${currentId}" class="btn btn-sm btn-danger btnXoaAnh">Xóa</a>
+                    </td>
+                </tr>`;
+
+            $('#tbHtml').append(row);
+            $('#tCurrentId').val(currentId);
+        }
+    </script>
+}

@@ -1,0 +1,157 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>Disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>aspnet-managecoffeeshop-668cc567-261b-4a36-9e72-43535cbfea8a</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="wwwroot\ckeditor\**" />
+    <Compile Remove="wwwroot\ckfinder\**" />
+    <Compile Remove="wwwroot\images\**" />
+    <Compile Remove="wwwroot\image\**" />
+    <Content Remove="wwwroot\ckeditor\**" />
+    <Content Remove="wwwroot\ckfinder\**" />
+    <Content Remove="wwwroot\images\**" />
+    <Content Remove="wwwroot\image\**" />
+    <EmbeddedResource Remove="wwwroot\ckeditor\**" />
+    <EmbeddedResource Remove="wwwroot\ckfinder\**" />
+    <EmbeddedResource Remove="wwwroot\images\**" />
+    <EmbeddedResource Remove="wwwroot\image\**" />
+    <None Remove="wwwroot\ckeditor\**" />
+    <None Remove="wwwroot\ckfinder\**" />
+    <None Remove="wwwroot\images\**" />
+    <None Remove="wwwroot\image\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.22" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.22" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.22" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.22" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="RestSharp" Version="113.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Areas\Admin\Models\" />
+    <Folder Include="Migrations\" />
+    <Folder Include="wwwroot\Content\ckfinder\ckfinder\userfiles\" />
+    <Folder Include="wwwroot\Content\ckfinder\userfiles\" />
+    <Folder Include="wwwroot\js\" />
+    <Folder Include="wwwroot\lib\bootstrap\" />
+    <Folder Include="wwwroot\lib\bootstrap\dist\js\" />
+    <Folder Include="wwwroot\lib\jquery-validation-unobtrusive\" />
+    <Folder Include="wwwroot\lib\jquery-validation\" />
+    <Folder Include="wwwroot\lib\jquery-validation\dist\" />
+    <Folder Include="wwwroot\lib\jquery\" />
+    <Folder Include="wwwroot\lib\jquery\dist\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\Assets\css\bootstrap.min.css" />
+    <None Include="wwwroot\Assets\css\font-awesome.min.css" />
+    <None Include="wwwroot\Assets\css\templatemo-style.css" />
+    <None Include="wwwroot\Assets\fonts\fontawesome-webfont.eot" />
+    <None Include="wwwroot\Assets\fonts\fontawesome-webfont.svg" />
+    <None Include="wwwroot\Assets\fonts\fontawesome-webfont.ttf" />
+    <None Include="wwwroot\Assets\fonts\fontawesome-webfont.woff" />
+    <None Include="wwwroot\Assets\fonts\fontawesome-webfont.woff2" />
+    <None Include="wwwroot\Assets\fonts\FontAwesome.otf" />
+    <None Include="wwwroot\Assets\img\1.jpg" />
+    <None Include="wwwroot\Assets\img\favicon.ico" />
+    <None Include="wwwroot\Assets\img\header-line.png" />
+    <None Include="wwwroot\Assets\img\light.png" />
+    <None Include="wwwroot\Assets\img\logo.png" />
+    <None Include="wwwroot\Assets\img\menu-1.jpg" />
+    <None Include="wwwroot\Assets\img\menu-2.jpg" />
+    <None Include="wwwroot\Assets\img\menu-3.jpg" />
+    <None Include="wwwroot\Assets\img\menu-4.jpg" />
+    <None Include="wwwroot\Assets\img\menu-5.jpg" />
+    <None Include="wwwroot\Assets\img\menu-board.png" />
+    <None Include="wwwroot\Assets\img\nav-underline.png" />
+    <None Include="wwwroot\Assets\img\popular-1.jpg" />
+    <None Include="wwwroot\Assets\img\popular-2.jpg" />
+    <None Include="wwwroot\Assets\img\popular-3.jpg" />
+    <None Include="wwwroot\Assets\img\popular-item-bg-hover.png" />
+    <None Include="wwwroot\Assets\img\popular-item-bg.png" />
+    <None Include="wwwroot\Assets\img\shadow.png" />
+    <None Include="wwwroot\Assets\img\special-1.jpg" />
+    <None Include="wwwroot\Assets\img\special-2.jpg" />
+    <None Include="wwwroot\Assets\img\special-3.jpg" />
+    <None Include="wwwroot\Assets\img\special-4.jpg" />
+    <None Include="wwwroot\Assets\img\table-set.png" />
+    <None Include="wwwroot\Assets\img\tm-brown-button.png" />
+    <None Include="wwwroot\Assets\img\vertical-menu-bg.png" />
+    <None Include="wwwroot\Assets\js\jquery-1.11.2.min.js" />
+    <None Include="wwwroot\Assets\js\templatemo-script.js" />
+    <None Include="wwwroot\uploads\images\5a9b243f933a3bacd15476616c84d1bd.jpg" />
+    <None Include="wwwroot\uploads\images\AI3.jpeg" />
+    <None Include="wwwroot\uploads\images\attack_on_titan.png" />
+    <None Include="wwwroot\uploads\images\BA1.jpg" />
+    <None Include="wwwroot\uploads\images\ChinhSachTonGiao.jpg" />
+    <None Include="wwwroot\uploads\images\CNTT1.jpg" />
+    <None Include="wwwroot\uploads\images\DA1.jpg" />
+    <None Include="wwwroot\uploads\images\des-b2.jpg" />
+    <None Include="wwwroot\uploads\images\destination-b1.jpg" />
+    <None Include="wwwroot\uploads\images\Doremon.jpg" />
+    <None Include="wwwroot\uploads\images\English1.jpg" />
+    <None Include="wwwroot\uploads\images\Hinh_dai_dienCNTT.jpg" />
+    <None Include="wwwroot\uploads\images\Hinh_dai_dienSGK.jpg" />
+    <None Include="wwwroot\uploads\images\Hinh_dai_dienTLH.jpg" />
+    <None Include="wwwroot\uploads\images\image-20221116094420135.png" />
+    <None Include="wwwroot\uploads\images\logobook1.jpg" />
+    <None Include="wwwroot\uploads\images\LuatTonGiao.jpg" />
+    <None Include="wwwroot\uploads\images\motsovande.jpg" />
+    <None Include="wwwroot\uploads\images\nghigiaulamgiau.png" />
+    <None Include="wwwroot\uploads\images\Phantichdulieu.jpg" />
+    <None Include="wwwroot\uploads\images\Rabit.jpg" />
+    <None Include="wwwroot\uploads\images\sachkinhdi" />
+    <None Include="wwwroot\uploads\_thumbs\Images\5a9b243f933a3bacd15476616c84d1bd.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\AI3.jpeg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\attack_on_titan.png" />
+    <None Include="wwwroot\uploads\_thumbs\Images\BA1.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\ChinhSachTonGiao.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\CNTT1.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\DA1.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\des-b2.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\destination-b1.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\Doremon.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\English1.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\Hinh_dai_dienCNTT.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\Hinh_dai_dienSGK.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\Hinh_dai_dienTLH.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\image-20221116094420135.png" />
+    <None Include="wwwroot\uploads\_thumbs\Images\logobook1.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\LuatTonGiao.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\motsovande.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\nghigiaulamgiau.png" />
+    <None Include="wwwroot\uploads\_thumbs\Images\Phantichdulieu.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\Rabit.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\SGK1.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\SGK2.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\SGK3.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\SGK4.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\Songoku.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\TLH1.png" />
+    <None Include="wwwroot\uploads\_thumbs\Images\TLH2.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\TLH3.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\Toan.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\ton-giao-dao-duy-anh.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\ton-giao-va-nhan-sinh.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\Tongiao.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\TongiaoGlobal.jpg" />
+    <None Include="wwwroot\uploads\_thumbs\Images\TTH1.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="CKFinder">
+      <HintPath>..\..\..\..\Desktop\UnRar\ckfinder\ckfinder\bin\Release\CKFinder.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

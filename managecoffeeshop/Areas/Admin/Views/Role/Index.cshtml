@@ -1,0 +1,131 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<IdentityRole>
+@{
+    ViewData["Title"] = "Quản lí Quyền";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@section naviheader {
+    <ul class="navbar-nav coffee-navbar align-items-center">
+
+        <!-- Toggle Sidebar -->
+        <li class="nav-item">
+            <a class="nav-link coffee-toggle"
+               data-widget="pushmenu"
+               href="#"
+               role="button">
+                <i class="fas fa-bars"></i>
+            </a>
+        </li>
+
+        <!-- Greeting -->
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <li class="nav-item coffee-user">
+                <span class="nav-link">
+                    ☕ Hi, <strong>@User.Identity.Name</strong> — hãy chăm chỉ nhé!
+                </span>
+            </li>
+        }
+
+        <!-- Home -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/home" class="nav-link coffee-link">
+                <i class="fas fa-home mr-1"></i> Trang chủ
+            </a>
+        </li>
+
+        <!-- Menu -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/menu" class="nav-link coffee-link">
+                <i class="fas fa-mug-hot mr-1"></i> Quản lí Quyền
+            </a>
+        </li>
+
+    </ul>
+}
+
+<section class="content">
+
+    <!-- Default box -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Danh sách danh mục</h3>
+
+            <div class="card-tools">
+                <a asp-area="Admin" asp-controller="Role" asp-action="CreateRole" class="btn btn-primary">Thêm mới</a>
+            </div>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Id</th>
+                        <th>Tên Quyền</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                        
+                        @foreach (var item in Model)
+                        {
+
+                            <tr id="trow_@item.Id">
+                                <td></td>
+                                <td>@item.Id</td>
+                                <td>@item.Name</td>
+                                <td>
+                                    <a href="/admin/role/edit/@item.Id" class="btn btn-sm btn-primary">Sửa</a>
+                                <a href="#" data-id="@item.Id" class="btn btn-sm btn-danger btn-delete">Xóa</a>
+                                </td>
+                            </tr>
+                           
+                        }
+                    }
+                   
+                </tbody>
+            </table>
+
+        </div>
+        <!-- /.card-body -->
+        <div class="card-footer">
+        </div>
+        <!-- /.card-footer-->
+    </div>
+    <!-- /.card -->
+
+</section>
+
+@section Scripts {
+    <script>
+        $(document).on("click", ".btn-delete", function () {
+
+            if (!confirm("Bạn có chắc chắn muốn xóa role này?"))
+                return;
+
+            var roleId = $(this).data("id");
+            var token = $('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: '@Url.Action("Delete", "Role", new { area = "Admin" })',
+                type: 'POST',
+                data: {
+                    id: roleId,
+                    __RequestVerificationToken: token
+                },
+                success: function (res) {
+                    if (res.success) {
+                        alert(res.message);
+                        location.reload(); // hoặc xóa dòng hiện tại
+                    } else {
+                        alert(res.message);
+                    }
+                },
+                error: function () {
+                    alert("Có lỗi xảy ra!");
+                }
+            });
+        });
+    </script>
+}

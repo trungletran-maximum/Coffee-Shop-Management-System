@@ -1,0 +1,256 @@
+﻿@model IEnumerable<managecoffeeshop.Models.EF.Product>
+@{
+    ViewData["Title"] = "Order Menu";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Damion" rel="stylesheet">
+
+@section naviheader {
+    <ul class="navbar-nav coffee-navbar align-items-center">
+
+        <!-- Toggle Sidebar -->
+        <li class="nav-item">
+            <a class="nav-link coffee-toggle"
+               data-widget="pushmenu"
+               href="#"
+               role="button">
+                <i class="fas fa-bars"></i>
+            </a>
+        </li>
+
+        <!-- Greeting -->
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <li class="nav-item coffee-user">
+                <span class="nav-link">
+                    ☕ Hi, <strong>@User.Identity.Name</strong> — hãy chăm chỉ nhé!
+                </span>
+            </li>
+        }
+
+        <!-- Home -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/home" class="nav-link coffee-link">
+                <i class="fas fa-home mr-1"></i> Trang chủ
+            </a>
+        </li>
+
+        <!-- Menu -->
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/menu" class="nav-link coffee-link">
+                <i class="fas fa-mug-hot mr-1"></i> Menu
+            </a>
+        </li>
+
+    </ul>
+}
+<div class="container-fluid">
+
+    <form class="row g-2 mb-3 order-filter">
+
+        <!-- Tên món -->
+        <div class="col-md-4">
+            <input type="text"
+                   name="name"
+                   placeholder="Tên món..."
+                   class="form-control" />
+        </div>
+
+        <!-- Giá từ -->
+        <div class="col-md-3">
+            <input type="number"
+                   name="minPrice"
+                   placeholder="Giá từ"
+                   class="form-control" />
+        </div>
+
+        <!-- Giá đến -->
+        <div class="col-md-3">
+            <input type="number"
+                   name="maxPrice"
+                   placeholder="Đến"
+                   class="form-control" />
+        </div>
+
+    </form>
+
+
+    <div class="row">
+
+        <!-- LEFT: CATEGORY -->
+        <div class="col-md-3">
+            <div class="category-box">
+                <h5 class="mb-3">☕ Danh mục</h5>
+                <vc:categories></vc:categories>
+            </div>
+        </div>
+
+
+        <!-- RIGHT: PRODUCT TABLE -->
+        <div class="col-md-9">
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <h6>🧾 Order hiện tại</h6>
+
+                    <div id="orderPreview">
+                        @await Html.PartialAsync("_OrderPreview")
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>Hình</th>
+                        <th>Tên món</th>
+                        
+                        <th>Size</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="productBody">
+                    @await Html.PartialAsync("_ProductSearchResult", Model)
+                    @* @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    <img src="~/uploads/images/@item.Image"
+                                         width="60" height="60"
+                                         class="rounded">
+                                </td>
+
+                                <td>@item.ProductName</td>
+
+
+
+                                <td class="text-center">
+                                    <select class="form-select form-select-sm size-select"
+                                            data-price-s="@item.PriceS"
+                                            data-price-m="@item.PriceM">
+                                        <option value="S">Size S</option>
+                                        <option value="M">Size M </option>
+                                    </select>
+                                </td>
+
+                                <td class="text-end">
+                                    <span class="price-text">@item.PriceS</span> đ
+                                </td>
+
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-success add-to-cart"
+                                            data-product-id="@item.Id">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </td>
+
+                            </tr>
+                        } *@
+                    
+                        <div class="check-cart mt-3">
+                            <a asp-action="Index" asp-controller="Cart">☕ Check Cart</a>
+                        </div>
+
+
+                    
+                    
+                </tbody>
+                
+            </table>
+            
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            // ==== Search realtime ====
+            let timer;
+            $('.order-filter input').on('keyup change', function () {
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+
+                    let name = $('input[name="name"]').val();
+                    let minPrice = $('input[name="minPrice"]').val();
+                    let maxPrice = $('input[name="maxPrice"]').val();
+
+                    $.ajax({
+                        url: '/Admin/Menu/Search',
+                        type: 'GET',
+                        data: {
+                            name: name,
+                            minPrice: minPrice,
+                            maxPrice: maxPrice
+                        },
+                        success: function (html) {
+                            $('#productBody').html(html);
+                        }
+                    });
+
+                }, 300); // debounce 300ms
+            });
+
+            // ==== Change size (delegate) ====
+            $('body').on('change', '.size-select', function () {
+                var priceS = $(this).data('price-s');
+                var priceM = $(this).data('price-m');
+                var priceCell = $(this).closest('tr').find('.price-text');
+
+                priceCell.text($(this).val() === 'M'
+                    ? priceM.toLocaleString()
+                    : priceS.toLocaleString()
+                );
+            });
+
+                    // ==== Add to cart (delegate) ====
+        $('body').on('click', '.add-to-cart', function () {
+            var row = $(this).closest('tr');
+
+            var Id = $(this).data("product-id");
+            var size = row.find('.size-select').val();
+            var quantity = parseInt(row.find('.quantity-input').val());
+
+            if (!quantity || quantity <= 0) {
+                Swal.fire("⚠️ Số lượng không hợp lệ");
+                return;
+            }
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("Add", "Cart", new { area = "Admin" })',
+                data: {
+                    id: Id,          // 👈 khớp controller
+                    size: size,
+                    quantity: quantity
+                },
+                success: function () {
+                         $('#orderPreview').load(
+                        '@Url.Action("OrderPreview", "Cart", new { area = "Admin" })'
+                    );
+                    Swal.fire(
+                        "✅ Đã thêm vào order",
+                        "Size: " + size + " | SL: " + quantity,
+                        "success"
+                    );
+                }
+            });
+        });
+
+
+        });
+    </script>
+
+
+}
+
+
+
